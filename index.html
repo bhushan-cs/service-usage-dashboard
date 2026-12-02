@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Usage Dashboard</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Service usage</h1>
+    <p id="dataset" class="muted">Loading usage data…</p>
+  </header>
+  <form class="panel filters" id="filters">
+    <label>Service <select id="service" disabled><option value="">All services</option></select></label>
+    <label>Date range
+      <select id="preset" disabled>
+        <option value="latest">Latest day</option>
+        <option value="week">Last 7 days</option>
+        <option value="full">Full data range</option>
+        <option value="custom">Custom dates</option>
+      </select>
+    </label>
+    <div class="custom" id="custom" hidden>
+      <label>From <input id="start" type="date" required></label>
+      <label>Through <input id="end" type="date" required></label>
+    </div>
+  </form>
+  <p id="error" class="warning" role="alert" hidden></p>
+  <div id="dashboard" hidden>
+    <section id="attention" class="panel attention" aria-labelledby="attention-heading" aria-live="polite">
+      <h2 id="attention-heading">Needs attention</h2>
+      <p id="attention-context"></p>
+      <ul id="alerts"></ul>
+    </section>
+    <section class="metrics" aria-label="Selected range totals" id="summary"></section>
+    <section class="panel" aria-labelledby="services-heading">
+      <div class="section-head">
+        <h2 id="services-heading">Service overview</h2>
+        <p id="window" class="muted note"></p>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="Service metrics">
+        <table>
+          <thead><tr id="columns"></tr></thead>
+          <tbody id="services"></tbody>
+        </table>
+      </div>
+      <p class="muted note">Daily p95 is for the last date in the selection. Spend uses available valid costs.</p>
+    </section>
+    <section class="panel" aria-labelledby="trend-heading">
+      <div class="section-head">
+        <h2 id="trend-heading">Daily trends</h2>
+        <p class="muted note" id="trend-context"></p>
+      </div>
+      <div id="trends" class="charts"></div>
+    </section>
+    <section class="panel" id="flags" aria-labelledby="flags-heading">
+      <div class="section-head">
+        <h2 id="flags-heading">Data quality</h2>
+        <button type="button" class="link" id="show-flags">See flagged dates in full range</button>
+      </div>
+      <p class="muted" id="flag-summary"></p>
+      <ul id="flag-list"></ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>
